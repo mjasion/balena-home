@@ -1,1 +1,1 @@
-edgartools[ai]==6.5.0
+edgartools[ai]==6.6.0
