@@ -1,4 +1,4 @@
-FROM grafana/alloy:v1.22.0
+FROM grafana/alloy:v1.22.1
 
 # Copy Alloy configuration into the image
 COPY config.alloy /etc/alloy/config.alloy
