@@ -25,6 +25,8 @@ jobs:
         include:
           - service: alloy
             smoke: alloy validate /etc/alloy/config.alloy
+          - service: dzialki
+            smoke: test "$(id -u)" != 0 && test -w /data && test -s /etc/ssl/certs/ca-certificates.crt && dzialki -h
           - service: edgartools
             smoke: python -c 'import edgar, edgar.ai.mcp.server' && edgartools-mcp --help >/dev/null
           - service: home-controller

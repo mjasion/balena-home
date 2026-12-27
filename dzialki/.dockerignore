@@ -1,0 +1,8 @@
+# Data never goes into an image: the repository and its images are public
+*.db
+*.db-*
+import-*/
+import.lock
+dzialki
+coverage.out
+CLAUDE.md

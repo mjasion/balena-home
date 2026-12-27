@@ -24,3 +24,11 @@ home-controller/ble-temp-monitor
 /home-controller/coverage.out
 /home-controller/home-controller
 /home-controller/thermostats
+
+# dzialki: parcel data and findings never go into this public repository
+*.db
+*.db-*
+/dzialki/dzialki
+/dzialki/coverage.out
+/dzialki/import-*/
+/dzialki/import.lock

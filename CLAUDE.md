@@ -27,6 +27,10 @@ This is a home automation service repository containing multiple Go applications
   - Streamable HTTP at `https://edgar.mjasion.dev/mcp` for claude.ai / Claude Code
   - No auth of its own: Cloudflare Access (Managed OAuth) is the only gate
 
+- **dzialki**: Land parcels MCP server ([dzialki/CLAUDE.md](./dzialki/CLAUDE.md))
+  - Streamable HTTP at `https://dzialki-mcp.mjasion.dev/mcp`; Cloudflare Access is the only gate
+  - Parcel data and findings live only in the `dzialki-data` volume, never in this public repository
+
 - **nginx**: Reverse proxy
   - Exposes services via HTTPS
   - Cloudflare tunnel integration
@@ -58,6 +62,10 @@ balena-home/
 │   ├── CLAUDE.md                # Request path, Cloudflare Access setup
 │   ├── Dockerfile
 │   └── requirements.txt
+├── dzialki/                     # Land parcels MCP server (Go, SQLite)
+│   ├── CLAUDE.md                # Data sources, import, tools, Cloudflare Access
+│   ├── main.go                  # serve / import / kopia / zdrowie
+│   └── internal/                # geo, wfs, bdot, mapy, ustalenia, serwer
 ├── nginx/                       # Nginx reverse proxy
 │   └── *.conf                   # Nginx configurations
 └── .github/workflows/           # CI/CD
@@ -98,6 +106,7 @@ Service configurations:
 - `tunnel`: Requires `TUNNEL_TOKEN` environment variable
 - `alloy`: Port 12345, Balena socket access
 - `edgartools`: Bridge network, no published ports (reached by nginx as `edgartools:8000`), `mem_limit: 512m`
+- `dzialki`: Bridge network, no published ports (reached by nginx as `dzialki:8000`), `mem_limit: 512m`, volume `dzialki-data`
 
 ## Configuration
 
@@ -136,7 +145,7 @@ Internet → Cloudflare Tunnel → nginx → Services
                                  ↓
                           ┌──────┼──────┐
                           ▼      ▼      ▼         ▼
-                       wolweb  home-  alloy  edgartools
+                       wolweb  home-  alloy  edgartools, dzialki
                               controller
                                  ↓
                           Grafana Cloud
@@ -164,8 +173,8 @@ go vet ./...
 ### GitHub Workflows
 
 CI/CD runs automatically:
-- `home-controller-test.yml`: Tests on PR to main
-- `docker-build.yml`: Builds all five service images on `ubuntu-24.04-arm` (matches the Pi's aarch64) with a per-service smoke test, and validates `docker-compose.yml` (pulls the pinned cloudflared image). Needs no secrets.
+- `home-controller-test.yml`, `dzialki-test.yml`: Tests on PR to main
+- `docker-build.yml`: Builds all six service images on `ubuntu-26.04-arm` (matches the Pi's aarch64) with a per-service smoke test, and validates `docker-compose.yml` (pulls the pinned cloudflared image). Needs no secrets.
 - `balena-test.yml`: Draft Balena release build; runs only for same-repo, non-dependabot PRs (needs `BALENA_API_TOKEN`)
 - Other workflows for additional services
 
@@ -218,6 +227,7 @@ docker-compose ps
 For detailed information about each service, see:
 - [home-controller/CLAUDE.md](./home-controller/CLAUDE.md): Climate monitoring details
 - [edgartools/CLAUDE.md](./edgartools/CLAUDE.md): SEC EDGAR MCP server, Cloudflare Access setup
+- [dzialki/CLAUDE.md](./dzialki/CLAUDE.md): Land parcels MCP server, data import, Cloudflare Access setup
 - Individual service README files where available
 
 ## Deployment
